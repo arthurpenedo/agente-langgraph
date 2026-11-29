@@ -54,7 +54,7 @@ def _local(nome: str, cliente_id: str) -> str:
 
 def construir(classificador: Callable[[str], str] = classificar, executor: Callable[[str, str], str] = _local):
     def identificar(e: Estado) -> Estado:
-        caminho = e.get("caminho", []) + ["identificar"]
+        caminho = [*e.get("caminho", []), "identificar"]
         if not e.get("cliente_id") or e["cliente_id"] not in ferramentas.CLIENTES:
             return {"intencao": "sem_cliente", "caminho": caminho}
         return {"intencao": classificador(e["mensagem"]), "caminho": caminho}
