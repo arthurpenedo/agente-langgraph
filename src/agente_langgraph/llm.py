@@ -1,5 +1,6 @@
 """Classificador de intenção com modelo aberto (Ollama). Opcional: cai nas regras se falhar."""
 import json
+import re
 import urllib.request
 
 from . import ferramentas
@@ -24,11 +25,13 @@ def classificador_ollama(modelo: str = "qwen2.5:3b", url: str = "http://localhos
         try:
             with abrir(req, timeout=60) as r:
                 resposta = json.load(r)["response"].strip().lower()
-        except (OSError, KeyError, ValueError):
+        except (OSError, KeyError, ValueError, TypeError, AttributeError):  # rede, JSON quebrado ou fora do formato
             return classificar(mensagem)
         # nunca deixa o modelo liberar dado sensível: as regras têm a palavra final
         if classificar(mensagem) == "sensivel":
             return "sensivel"
-        return resposta if resposta in VALIDAS else classificar(mensagem)
+        # modelos pequenos respondem "fatura.", "`fatura`" ou "Intenção: fatura": vale a primeira palavra da lista
+        palavras = re.findall(r"[a-z_]+", resposta)
+        return next((p for p in palavras if p in VALIDAS), None) or classificar(mensagem)
 
     return classificar_llm
