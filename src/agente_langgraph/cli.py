@@ -2,12 +2,14 @@ import argparse
 import json
 import sys
 
+from . import __version__
 from .avaliacao import avaliar
 from .grafo import atender, classificar, construir
 
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="agente-langgraph")
+    p.add_argument("--version", action="version", version=f"agente-langgraph {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("atender", help="responde uma mensagem")
     a.add_argument("mensagem")
