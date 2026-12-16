@@ -15,6 +15,8 @@ START → identificar ─┬─ intenção conhecida → consultar → END
 - **escalar**: senha/CPF/token, cliente não identificado ou pedido fora do escopo vão para um humano.
 
 ## Usar
+
+Para ver a versão instalada: `agente-langgraph --version`.
 ```
 pip install -e ".[dev,mcp]"
 agente-langgraph atender "qual meu saldo?" --cliente c1
