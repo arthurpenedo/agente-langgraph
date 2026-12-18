@@ -31,7 +31,7 @@ e confirmam que o estado do cartão vive no processo do servidor.
 
 ## Avaliação
 10 casos (`avaliacao.py`) checam o **caminho no grafo**, se escalou e o texto da resposta. Resultado local: **10/10 (100%)**,
-35 testes pytest passando. É um conjunto pequeno e escrito por mim, então mostra que o fluxo está correto, não que o
+36 testes pytest passando. É um conjunto pequeno e escrito por mim, então mostra que o fluxo está correto, não que o
 agente resolve qualquer conversa.
 
 ## Limites
